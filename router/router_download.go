@@ -104,8 +104,9 @@ func getDownloadServerArchive(c *gin.Context) {
 	}
 
 	a := &filesystem.Archive{
-		Filesystem: s.Filesystem(),
-		Progress:   progress.NewProgress(uint64(rawSize)),
+		Filesystem:     s.Filesystem(),
+		SkipDenylisted: true,
+		Progress:       progress.NewProgress(uint64(rawSize)),
 	}
 
 	filename := fmt.Sprintf("%s.tar.gz", s.ID())
